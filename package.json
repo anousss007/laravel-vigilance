@@ -7,13 +7,13 @@
         "visual": "node visual/shoot.mjs"
     },
     "devDependencies": {
-        "@alpinejs/anchor": "^3.16.1",
-        "@alpinejs/collapse": "^3.16.1",
-        "@alpinejs/focus": "^3.16.1",
+        "@alpinejs/anchor": "^3.17.5",
+        "@alpinejs/collapse": "^3.17.5",
+        "@alpinejs/focus": "^3.17.5",
         "@floating-ui/dom": "^1.8.0",
-        "@tailwindcss/cli": "^4.3.3",
-        "axe-core": "^4.13.0",
+        "@tailwindcss/cli": "^4.3.5",
+        "axe-core": "^4.14.1",
         "esbuild": "^0.28.2",
-        "playwright": "^1.62.1"
+        "playwright": "^1.65.1"
     }
 }
