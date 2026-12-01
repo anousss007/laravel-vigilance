@@ -290,6 +290,12 @@ on Octane request reset so nothing leaks across requests. The **Logs** page
 filters by minimum level, channel and message text; a trace's detail page shows
 the logs emitted inside it, and every log row links back to its trace.
 
+Laravel's deprecation notices (its `deprecations` log channel) are left out of
+the explorer, the APM log counts and error breadcrumbs: a deprecated call in a
+framework or vendor hot path would otherwise be captured on every request. Your
+own deprecations channel is unaffected; set `VIGILANCE_CAPTURE_DEPRECATIONS=true`
+to capture them in Vigilance too.
+
 `vigilance:prune` trims the log table on the same short window as traces
 (`logs.retention`, 72 hours by default). Like traces, a flush also trims on a
 lottery (`logs.trim.lottery`, 1-in-200), so the table stays bounded even if the

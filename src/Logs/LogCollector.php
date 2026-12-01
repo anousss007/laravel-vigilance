@@ -8,6 +8,7 @@ use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Str;
 use Throwable;
 use Vigilance\Logs\Contracts\LogStorage;
+use Vigilance\Support\DeprecationNotice;
 use Vigilance\Support\IncidentMode;
 use Vigilance\Support\Redactor;
 use Vigilance\Tracing\Tracer;
@@ -91,7 +92,10 @@ class LogCollector
         try {
             $value = LogLevel::value($event->level);
 
-            if ($value < $this->minLevel() || ! $this->shouldSample() || $this->isIgnored($event->message)) {
+            if ($value < $this->minLevel()
+                || DeprecationNotice::shouldSkip($event)
+                || ! $this->shouldSample()
+                || $this->isIgnored($event->message)) {
                 return;
             }
 

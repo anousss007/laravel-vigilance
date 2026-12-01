@@ -267,7 +267,8 @@ interface Ingest
 - Don't run the supervisor and Horizon on the same queues.
 - **RUM and the log explorer are off by default** — they need `VIGILANCE_RUM=true` (+ the `@vigilanceRum` directive in your layout) and `VIGILANCE_LOGS=true` respectively. SLOs show nothing until you define one under `slos`.
 - Log–trace correlation only happens when **both** logs and tracing are enabled (a log's `trace_id` is the in-flight trace).
-- If you published `config/vigilance.php`, re-publish (or merge new keys — `issues`, `rum`, `slos`, `logs`, `alerts.incidents`, `mcp`, `notifications.discord` / `teams` / `webhooks`) after upgrading so `.env` settings resolve.
+- **Deprecation notices are not captured** (log explorer, APM log counts, breadcrumbs) — Laravel's `deprecations` channel is skipped so a hot-path deprecation can't add a warning per request. Set `VIGILANCE_CAPTURE_DEPRECATIONS=true` to keep them; don't add an `ignore` regex for this.
+- If you published `config/vigilance.php`, re-publish (or merge new keys — `issues`, `rum`, `slos`, `logs`, `capture_deprecations`, `alerts.incidents`, `mcp`, `notifications.discord` / `teams` / `webhooks`) after upgrading so `.env` settings resolve.
 - **A dead-man's switch cannot watch its own process.** `MonitoringHealthRule` is evaluated *by* `vigilance:snapshot`, so it can never report the snapshotter dying — that is what `vigilance:doctor`'s exit code is for.
 - **`aggregateTotal()` only answers for windows with a matching bucket period** (15m/1h/6h/24h/7d). Any other interval reads back as **zero**, not an error. Add a period in `DatabaseStorage::periods()` before adding a range.
 - **Alpine's `:attr` and Blade's component prop binding share a syntax.** On a `<x-vigilance::ui.*>` component, `:aria-expanded="open"` is evaluated as PHP. Alpine-driven markup stays a plain element.

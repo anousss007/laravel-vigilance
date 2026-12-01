@@ -34,6 +34,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Deprecation notices
+    |--------------------------------------------------------------------------
+    |
+    | Laravel logs PHP / framework deprecations to its "deprecations" channel.
+    | Vigilance leaves those records out of the log explorer, the APM log counts
+    | and error breadcrumbs: one deprecated call in a hot path would otherwise
+    | become a captured warning on every request. Your own deprecations channel
+    | (LOG_DEPRECATIONS_CHANNEL) is unaffected. Set to true to capture them.
+    |
+    */
+
+    'capture_deprecations' => (bool) env('VIGILANCE_CAPTURE_DEPRECATIONS', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Dashboard
     |--------------------------------------------------------------------------
     |

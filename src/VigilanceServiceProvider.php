@@ -108,6 +108,7 @@ use Vigilance\Storage\DatabaseMetricsRepository;
 use Vigilance\Storage\DatabaseRunRepository;
 use Vigilance\Support\Breadcrumbs;
 use Vigilance\Support\CodeLocation;
+use Vigilance\Support\DeprecationNotice;
 use Vigilance\Tracing\Contracts\TraceStorage;
 use Vigilance\Tracing\Middleware\TraceRequests;
 use Vigilance\Tracing\Sampling\Sampler;
@@ -465,6 +466,10 @@ class VigilanceServiceProvider extends ServiceProvider
         if (config('vigilance.issues.breadcrumbs.log', true)) {
             $events->listen(MessageLogged::class, function ($event): void {
                 try {
+                    if (DeprecationNotice::shouldSkip($event)) {
+                        return;
+                    }
+
                     $this->app->make(Breadcrumbs::class)->add(
                         (string) $event->message,
                         category: 'log',

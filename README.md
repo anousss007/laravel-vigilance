@@ -298,6 +298,7 @@ See `config/vigilance.php` — every option is documented inline. Highlights:
 - `rum` — Real User Monitoring (enable, throttle, JS-error capture)
 - `slos` — service-level objectives + error budgets (define your own)
 - `logs` — trace-correlated log explorer (enable, min level, sample, retention)
+- `capture_deprecations` — also capture Laravel deprecation notices (off by default)
 - `alerts` — rule engine + incident tracking (per-rule thresholds, `incidents`)
 - `release_health` — deploy-regression guard (comparison window, thresholds)
 - `release` — current release identifier (tags issues + deploy markers)

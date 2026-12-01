@@ -4,6 +4,7 @@ namespace Vigilance\Apm\Recorders;
 
 use Illuminate\Log\Events\MessageLogged;
 use Vigilance\Apm\Recorders\Concerns\Sampling;
+use Vigilance\Support\DeprecationNotice;
 
 /**
  * Records log entries by level, powering the "logs by level" card. By default
@@ -22,7 +23,7 @@ class Logs extends Recorder
         $level = (string) $event->level;
 
         // Cheap synchronous gate before any deferred work.
-        if (! in_array($level, $this->levels(), true)) {
+        if (! in_array($level, $this->levels(), true) || DeprecationNotice::shouldSkip($event)) {
             return;
         }
 
