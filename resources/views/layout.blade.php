@@ -146,7 +146,7 @@
         <div class="hidden shrink-0 border-t px-2 py-2 lg:block" style="border-color: var(--v-border);">
             <button type="button" @click="toggleCollapsed()" class="v-nav-item w-full"
                     :class="{ 'lg:justify-center': collapsed }" :aria-pressed="collapsed"
-                    aria-label="Toggle sidebar width" title="Collapse sidebar">
+                    aria-label="Collapse sidebar" title="Collapse sidebar">
                 @include('vigilance::partials.icon', ['name' => 'sidebar'])
                 <span :class="{ 'lg:hidden': collapsed }">Collapse</span>
             </button>
@@ -172,12 +172,14 @@
                  to go looking for is a switch nobody finds mid-incident. --}}
             <livewire:vigilance.incident-mode />
 
-            <button type="button" @click="openPalette()" aria-label="Search pages" aria-keyshortcuts="Meta+K Control+K"
+            {{-- Named by its content, not aria-label: the accessible name must
+                 contain the visible text (WCAG 2.5.3) so voice control matches it. --}}
+            <button type="button" @click="openPalette()" aria-keyshortcuts="Meta+K Control+K"
                     class="hidden items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] v-muted transition-colors hover:v-strong sm:flex"
                     style="background: var(--v-surface-2); border-color: var(--v-border-strong);">
                 @include('vigilance::partials.icon', ['name' => 'search', 'class' => 'h-4 w-4'])
-                <span>Search</span>
-                <span class="v-kbd ml-2">⌘K</span>
+                <span>Search<span class="sr-only"> pages</span></span>
+                <span class="v-kbd ml-2" aria-hidden="true">⌘K</span>
             </button>
 
             <button type="button" @click="toggleTheme()" aria-label="Toggle theme" :aria-label="dark ? 'Switch to light theme' : 'Switch to dark theme'" :aria-pressed="dark" class="v-btn v-btn--ghost v-btn--sm">
