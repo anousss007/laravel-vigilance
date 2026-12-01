@@ -6,6 +6,29 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.9.8] - 2026-12-01
+
+### Fixed
+- **No more deprecation warning on every request.** Laravel's deprecation
+  notices (its `deprecations` log channel) are no longer captured in the log
+  explorer, counted in the APM "logs by level" card, or added to error
+  breadcrumbs. With Laravel 13.44 and `symfony/http-foundation` 8.2, Laravel's
+  own `Response` constructor raises one on every response. Your deprecations
+  channel is unaffected; set `VIGILANCE_CAPTURE_DEPRECATIONS=true` to capture
+  them again.
+- **Dashboard header and sidebar buttons are named by what they show** (WCAG
+  2.5.3). The sidebar toggle read "Toggle sidebar width" while showing
+  "Collapse", and the search button's name did not match its visible "Search ⌘K", so
+  voice-control users could not activate them by what they saw.
+
+### Changed
+- Dependencies refreshed (Laravel 13.44, Symfony 8.2, Livewire 4.4.10,
+  `laravel/mcp` 1.3, Larastan 3.15, Pest 5.3.7, Pint 1.32.3, Tailwind CSS 4.3.5,
+  Alpine plugins 3.17.5, Playwright 1.65), clearing every open security
+  advisory in the development tree. Dashboard CSS rebuilt.
+- CI no longer holds Carbon below 3.12 on Laravel 12: Laravel 12.74 runs the
+  suite on Carbon 3.15.
+
 ## [0.9.7] - 2026-11-04
 
 ### Added
